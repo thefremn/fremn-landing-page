@@ -16,7 +16,26 @@ type ChatPhoneProps = {
   script: ChatScript;
   onComplete?: () => void;
   size?: "sm" | "md" | "lg";
+  clinicName?: string;
+  doctorName?: string;
+  phone?: string;
 };
+
+function template(
+  text: string,
+  clinicName: string,
+  doctorName: string,
+  phone: string,
+) {
+  // Strip any existing Dr / Dr. prefix so chat scripts that already
+  // contain "Dr." before {{doctor}} don't end up with "Dr. Dr. Name"
+  const doctor = doctorName.replace(/^dr\.?\s*/i, "");
+  return text
+    .replace(/{{clinic}}/g, clinicName)
+    .replace(/{{doctor}}/g, doctor)
+    .replace(/{{patient}}/g, "there")
+    .replace(/{{phone}}/g, phone || "the clinic");
+}
 
 function useClock() {
   const [time, setTime] = useState("");
@@ -62,13 +81,33 @@ function DynamicIsland() {
   );
 }
 
-export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
+export function ChatPhone({
+  script,
+  onComplete,
+  size = "lg",
+  clinicName = "City Dental Care",
+  doctorName = "Dr. Mehta",
+  phone = "",
+}: ChatPhoneProps) {
   const [transcript, setTranscript] = useState<Bubble[]>([
-    { from: "ai", text: script.steps[0].ai },
+    {
+      from: "ai",
+      text: template(script.steps[0].ai, clinicName, doctorName, phone),
+    },
   ]);
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState<Status>("awaiting");
   const time = useClock();
+
+  // Reset the conversation whenever the scenario changes so the new
+  // script's initial message shows from the very first step.
+  useEffect(() => {
+    setTranscript([
+      { from: "ai", text: template(script.steps[0].ai, clinicName, doctorName, phone) },
+    ]);
+    setStep(0);
+    setStatus("awaiting");
+  }, [script.id, clinicName, doctorName, phone]);
 
   const current = script.steps[step];
 
@@ -81,7 +120,13 @@ export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
     const t = setTimeout(() => {
       setStatus("ai-typing");
       const t2 = setTimeout(() => {
-        setTranscript((prev) => [...prev, { from: "ai", text: current.aiFollowUp }]);
+        setTranscript((prev) => [
+          ...prev,
+          {
+            from: "ai",
+            text: template(current.aiFollowUp, clinicName, doctorName, phone),
+          },
+        ]);
         const nextStep = step + 1;
         if (nextStep < script.steps.length) {
           setStep(nextStep);
@@ -96,13 +141,18 @@ export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
     }, 600);
 
     return () => clearTimeout(t);
-  }, [status, current, step, script.steps.length, onComplete]);
+  }, [status, current, step, script.steps.length, onComplete, clinicName, doctorName, phone]);
 
   const restart = useCallback(() => {
-    setTranscript([{ from: "ai", text: script.steps[0].ai }]);
+    setTranscript([
+      {
+        from: "ai",
+        text: template(script.steps[0].ai, clinicName, doctorName, phone),
+      },
+    ]);
     setStep(0);
     setStatus("awaiting");
-  }, [script]);
+  }, [script, clinicName, doctorName, phone]);
 
   const phoneSize = size === "sm" ? "w-[250px] h-[480px]" : size === "md" ? "w-[270px] h-[520px]" : "w-[290px] h-[560px]";
 
@@ -124,7 +174,7 @@ export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
             </svg>
           </div>
           <div>
-            <div className="text-white font-semibold text-[13px] leading-none">City Dental Care</div>
+            <div className="text-white font-semibold text-[13px] leading-none">{clinicName}</div>
             <div className="text-[#a7f3d0] text-[10px] mt-0.5 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-[#25d366] inline-block" aria-hidden="true" />
               online
@@ -132,8 +182,10 @@ export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
           </div>
         </div>
 
-        {/* chat, themed scrollbar (not hidden) */}
+        {/* chat, themed scrollbar (not hidden) — data-lenis-prevent lets it
+             scroll independently of the page-level Lenis instance */}
         <div
+          data-lenis-prevent
           className="chat-scrollbar flex flex-col gap-2 p-3 flex-1 overflow-y-auto"
           style={{ background: "#e5ddd5" }}
         >
@@ -160,7 +212,7 @@ export function ChatPhone({ script, onComplete, size = "lg" }: ChatPhoneProps) {
               >
                 {m.text}
                 <span className="block text-right text-[8px] text-[#9ca3af] mt-0.5">
-                  {m.from === "ai" ? "FREMN" : "You"} · just now
+                  {m.from === "ai" ? clinicName : "You"} · just now
                 </span>
               </div>
             </div>

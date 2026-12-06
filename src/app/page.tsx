@@ -9,7 +9,6 @@ import ComparisonTable from "@/sections/comparison/page";
 import Calculator from "@/sections/pricing/page";
 import FAQ from "@/sections/faq/page";
 import ContactSection from "@/sections/contact/page";
-import Footer from "@/components/custom/footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,14 +26,14 @@ export default function Home() {
         <HeroSection />
         <Features />
         <HowItWorks />
-        <Testimonials />
+        {/* Testimonials hidden for now */}
+        {/* <Testimonials /> */}
         <Pipeline />
         <ComparisonTable />
         <Calculator />
         <FAQ />
         <ContactSection />
       </main>
-      <Footer />
     </div>
   );
 }

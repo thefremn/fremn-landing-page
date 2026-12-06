@@ -1,5 +1,7 @@
 "use client";
 
+import { AnnouncementPill } from "@/components/announcement-pill";
+
 const clinics = [
   "City Dental Care", "SmilePlus Clinic", "Oral Health Centre", "DentaWell",
   "BrightSmile Clinic", "ClearDent", "PrimeDental", "ToothFirst",
@@ -36,18 +38,22 @@ export default function HeroSection() {
         <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
 
           {/* badge */}
-          <div className="h-a1 inline-flex items-center gap-2 bg-white border border-[#e5e7eb] rounded-full px-4 py-2 mb-8 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse flex-shrink-0" aria-hidden="true" />
-            <span className="font-sans text-[13px] font-medium text-[#374151]">
-              AI Front Desk for Outpatient Healthcare
-            </span>
-          </div>
+          <AnnouncementPill
+            more="Start your free trial "
+            className="h-a1 mb-8"
+            badge="#1"
+            href="#contact"
+          >
+            AI Front Desk for Outpatient Healthcare
+          </AnnouncementPill>
 
           {/* H1 */}
           <h1 className="h-a2 font-sans font-extrabold text-[42px] sm:text-6xl md:text-7xl text-[#111827] leading-[1.08] tracking-[-0.03em] mb-6">
             Never miss another<br />
             <span className="text-[#2563eb]">patient call.</span>
-            <span className="sr-only"> AI receptionist for OPD clinics in India</span>
+            <span className="sr-only">
+              AI receptionist for OPD clinics in India Start your free trail
+            </span>
           </h1>
 
           {/* subheading */}

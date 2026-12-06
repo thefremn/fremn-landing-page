@@ -47,6 +47,26 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  @keyframes ui-col-in {
+  from {
+    max-width: 0;
+    opacity: 0;
+    }
+  to {
+    max-width: 1em;
+    opacity: 1;
+    }
+  }
+  @keyframes ui-col-out {
+  from {
+    max-width: 1em;
+    opacity: 1;
+    }
+  to {
+    max-width: 0;
+    opacity: 0;
+    }
+  }
 }
 
 :root {
@@ -82,6 +102,7 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --header-height: 64px;
 }
 
 .dark {
@@ -223,4 +244,21 @@
 
 .dark .chat-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #6b7280;
+}
+
+/* ── Lenis smooth scroll ─────────────────────────────────────────────── */
+/* Keep the scroll container at natural height so Lenis can transform it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Let Lenis drive scrolling; opt out of CSS smooth-scroll globally. */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* When Lenis is stopped (e.g. a dialog/sheet is open), lock page scroll. */
+.lenis.lenis-stopped {
+  overflow: hidden;
 }

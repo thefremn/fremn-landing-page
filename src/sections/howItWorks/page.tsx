@@ -261,10 +261,10 @@ export default function HowItWorks() {
             ))}
 
             <a
-              href="#contact"
+              href="/demo"
               className="self-start inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-sans font-semibold text-[14px] text-white bg-[#2563eb] hover:bg-[#1d4ed8] shadow-[0_4px_20px_rgba(37,99,235,0.3)] hover:shadow-[0_8px_32px_rgba(37,99,235,0.4)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
             >
-              See it live
+              Try personalised demo
             </a>
           </div>
         </div>

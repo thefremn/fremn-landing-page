@@ -4,6 +4,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 import "@/app/globals.css";
 import { inter } from "@/app/fonts";
+import SmoothScrollProvider from "@/components/providers/smooth-scroll";
+import { SiteFooter } from "@/components/site-footer";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -341,7 +343,10 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema4 }} />
       </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        <SmoothScrollProvider>
+          {children}
+          <SiteFooter />
+        </SmoothScrollProvider>
          <Script
           src="https://solvia-widget.vercel.app/widget.js"
           data-organization-id={process.env.NEXT_PUBLIC_SOLVIA_ORG_ID}

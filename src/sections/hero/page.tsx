@@ -65,10 +65,10 @@ export default function HeroSection() {
           {/* CTA */}
           <div className="h-a4 mb-14">
             <a
-              href="#contact"
+              href="/demo"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-sans font-semibold text-[15px] text-white bg-[#2563eb] hover:bg-[#1d4ed8] shadow-[0_8px_32px_rgba(37,99,235,0.35)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.45)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2"
             >
-              Book Now!
+              Try Personalised Demo
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>

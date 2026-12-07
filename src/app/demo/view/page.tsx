@@ -5,29 +5,8 @@ import { DemoPanels } from "@/components/demo/view/DemoPanels";
 import { DemoClosingCta } from "@/components/demo/view/DemoClosingCta";
 import { DemoHeader } from "@/components/demo/view/DemoHeader";
 import { DemoShareBar } from "./demo-share-bar";
-
-const MAX_DOCTOR = 60;
-const MAX_CLINIC = 80;
-const MAX_CITY = 60;
-const MAX_PHONE = 20;
-
-function ensureDrPrefix(name: string): string {
-  const trimmed = name.trim();
-  if (!trimmed) return trimmed;
-  // Strip "Dr" or "Dr." only when it is a whole word, so "Drake" is left alone
-  const stripped = trimmed.replace(/^dr\.?(\s+|$)/i, "").trim();
-  return stripped ? `Dr. ${stripped}` : "Dr.";
-}
-
-function sanitize(
-  raw: string | string[] | undefined,
-  max: number,
-  fallback: string,
-): string {
-  const value = Array.isArray(raw) ? raw[0] ?? "" : raw ?? "";
-  const trimmed = value.trim().slice(0, max);
-  return trimmed || fallback;
-}
+import { parseDemoParams } from "@/lib/demo-params";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
   searchParams,
@@ -40,40 +19,42 @@ export async function generateMetadata({
   }>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const doctor = params.doctor;
-  const clinic = params.clinic;
-  const title = doctor ? `Dr.${doctor},${clinic}` : "Your Personalized Demo | FREMN";
-  const description =
-    "See how FREMN's AI receptionist answers every patient for your clinic. A personalized demo showing WhatsApp booking, appointment reminders, and follow-ups in Hindi, Bengali & English.";
-  const socialDescription =
-    "See how FREMN's AI receptionist answers every patient for your clinic. Personalized demo with WhatsApp booking, reminders & follow-ups in Hindi, Bengali & English.";
+  const { doctor, clinic, query } = parseDemoParams(params as {
+    doctor?: string | string[] | undefined;
+    clinic?: string | string[] | undefined;
+    city?: string | string[] | undefined;
+    phone?: string | string[] | undefined;
+  });
+
+  const title = `Personalized FREMN demo for ${clinic}`;
+  const description = `See how FREMN answers every patient for ${clinic}, prepared for ${doctor}.`;
+  const imageUrl = `${SITE_URL}/demo/view/og?${query}`;
+
   return {
     title,
     description,
-    alternates: {
-      canonical: "https://fremn.com/demo/view",
-    },
+    robots: { index: false, follow: false },
     openGraph: {
       title,
-      description: socialDescription,
+      description,
       type: "website",
-      url: "https://fremn.com/demo/view",
+      siteName: "FREMN",
+      url: `${SITE_URL}/demo/view`,
       images: [
         {
-          url: "/og-image.jpg",
+          url: imageUrl,
           width: 1200,
           height: 630,
-          alt: "FREMN AI Receptionist — Your Personalized Demo",
+          alt: `FREMN AI Receptionist — Personalized demo for ${clinic}`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: socialDescription,
-      images: ["/og-image.jpg"],
+      description,
+      images: [imageUrl],
     },
-    robots: { index: false, follow: false },
   };
 }
 
@@ -88,22 +69,14 @@ export default async function DemoViewPage({
   }>;
 }) {
   const params = await searchParams;
+  const { doctor, clinic, city, phone, query } = parseDemoParams(params as {
+    doctor?: string | string[] | undefined;
+    clinic?: string | string[] | undefined;
+    city?: string | string[] | undefined;
+    phone?: string | string[] | undefined;
+  });
 
-  const doctor = ensureDrPrefix(
-    sanitize(params.doctor, MAX_DOCTOR, "Dr. Your Name"),
-  );
-  const clinic = sanitize(params.clinic, MAX_CLINIC, "Your Clinic");
-  const city = sanitize(params.city, MAX_CITY, "");
-  const phone = sanitize(params.phone, MAX_PHONE, "");
-
-  const searchQuery = new URLSearchParams();
-  searchQuery.set("doctor", doctor);
-  searchQuery.set("clinic", clinic);
-  if (city) searchQuery.set("city", city);
-  if (phone) searchQuery.set("phone", phone);
-
-  // Path-based so the CTA can build an absolute link from the current origin
-  const shareUrl = `/demo/view?${searchQuery.toString()}`;
+  const shareUrl = `/demo/view?${query}`;
 
   return (
     <section className="bg-white py-12 lg:py-16">

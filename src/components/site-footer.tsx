@@ -47,6 +47,7 @@ export function SiteFooter() {
           { label: "Privacy Policy", href: "/privacy-policy" },
           { label: "Terms & Conditions", href: "/terms-of-service" },
           { label: "DPDP Compliance", href: "/dpdp-compliance" },
+          { label: "llms.txt", href: "/llms.txt" },
         ]}
         className="mx-auto"
       />

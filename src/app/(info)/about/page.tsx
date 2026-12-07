@@ -3,14 +3,14 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About — AI Receptionist for Clinics",
   description: "Learn about FREMN and how we are redefining clinic operations with AI-powered front desks.",
   alternates: {
     canonical: "https://fremn.com/about",
   },
   openGraph: {
     url: "https://fremn.com/about",
-    title: "About",
+    title: "About — AI Receptionist for Clinics",
     description: "Learn about FREMN and how we are redefining clinic operations with AI-powered front desks.",
     images: [
       {

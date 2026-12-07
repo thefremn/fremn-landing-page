@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export function SiteFooter() {
   return (
-    <div className="mx-auto max-w-[1240px] p-4">
+    <div className="p-4">
       <FlutedFooter
         wordmark="FREMN"
         logo={

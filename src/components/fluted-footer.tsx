@@ -267,7 +267,7 @@ export function FlutedFooter({
   };
 
   return (
-    <footer className={`w-full max-w-[1200px] ${className}`}>
+    <footer className={`w-full ${className}`}>
       <div aria-hidden="true" data-natural-width className="grid h-0" style={{ gridTemplateColumns: "minmax(0, 1200px)" }} />
       <div className="@container w-full">
         <div ref={plateRef} className="group/plate relative isolate touch-pan-y overflow-clip rounded-[28px]" style={plateColors(tone === "dark", accent)}>

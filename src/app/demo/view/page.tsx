@@ -29,10 +29,53 @@ function sanitize(
   return trimmed || fallback;
 }
 
-export const metadata: Metadata = {
-  title: "Your Personalized Demo",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    doctor?: string;
+    clinic?: string;
+    city?: string;
+    phone?: string;
+  }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const doctor = params.doctor;
+  const clinic = params.clinic;
+  const title = doctor ? `Dr.${doctor},${clinic}` : "Your Personalized Demo | FREMN";
+  const description =
+    "See how FREMN's AI receptionist answers every patient for your clinic. A personalized demo showing WhatsApp booking, appointment reminders, and follow-ups in Hindi, Bengali & English.";
+  const socialDescription =
+    "See how FREMN's AI receptionist answers every patient for your clinic. Personalized demo with WhatsApp booking, reminders & follow-ups in Hindi, Bengali & English.";
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: "https://fremn.com/demo/view",
+    },
+    openGraph: {
+      title,
+      description: socialDescription,
+      type: "website",
+      url: "https://fremn.com/demo/view",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: "FREMN AI Receptionist — Your Personalized Demo",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: socialDescription,
+      images: ["/og-image.jpg"],
+    },
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function DemoViewPage({
   searchParams,
@@ -64,7 +107,7 @@ export default async function DemoViewPage({
 
   return (
     <section className="bg-white py-12 lg:py-16">
-      <div className="mx-auto max-w-6xl px-4 lg:px-6">
+      <div className="mx-auto max-w-6xl px-4 lg:px-6 pt-16">
         <Navbar />
         <DemoHeader doctor={doctor} clinic={clinic} city={city} phone={phone} />
 

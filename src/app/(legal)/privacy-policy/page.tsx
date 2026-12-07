@@ -177,12 +177,12 @@ export default function PrivacyPolicy() {
                 <li>Request removal of submitted contact information</li>
               </ul>
               <p>To exercise any of these rights, please contact us at:</p>
-              <a href="mailto:contacts@fremn.com" className="legal-contact-chip">
+              <a href="mailto:contact@fremn.com" className="legal-contact-chip">
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
                   <rect x="1" y="3" width="11" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.1"/>
                   <path d="M1 4.5l5.5 3.5L12 4.5" stroke="currentColor" strokeWidth="1.1"/>
                 </svg>
-                contacts@fremn.com
+                contact@fremn.com
               </a>
             </>
           ),

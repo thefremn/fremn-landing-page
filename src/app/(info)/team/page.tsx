@@ -3,15 +3,15 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Team",
-  description: "The team behind FREMN.",
+  title: "Team — Meet the Founders",
+  description: "The team behind FREMN — four co-founders building AI front desk software for outpatient clinics across India. Meet the people making clinic operations invisible.",
   alternates: {
     canonical: "https://fremn.com/team",
   },
   openGraph: {
     url: "https://fremn.com/team",
-    title: "Team",
-    description: "The team behind FREMN.",
+    title: "Team — Meet the Founders",
+    description: "The team behind FREMN — four co-founders building AI front desk software for outpatient clinics across India. Meet the people making clinic operations invisible.",
     images: [
       {
         url: "/og-image.jpg",

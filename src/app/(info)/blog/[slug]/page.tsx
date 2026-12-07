@@ -49,8 +49,9 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return { title: "Post not found" };
   const url = `https://fremn.com/blog/${slug}`;
+  const cappedTitle = capTitle(post.title);
   return {
-    title: post.title,
+    title: cappedTitle,
     description: post.excerpt,
     alternates: {
       canonical: url,
@@ -58,7 +59,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url,
-      title: post.title,
+      title: cappedTitle,
       description: post.excerpt,
       publishedTime: post.published_at,
       authors: [post.author_name],
@@ -73,7 +74,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: cappedTitle,
       description: post.excerpt,
       images: ["/og-image.jpg"],
     },
@@ -81,6 +82,10 @@ export async function generateMetadata({
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
+function capTitle(title: string, max = 60): string {
+  return title.length > max ? `${title.slice(0, max - 1).trim()}…` : title;
+}
+
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-IN", {
     day: "numeric",

@@ -4,14 +4,14 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog — Clinic Automation Insights",
   description: "Insights on clinic automation, AI front desks, and the future of healthcare operations.",
   alternates: {
     canonical: "https://fremn.com/blog",
   },
   openGraph: {
     url: "https://fremn.com/blog",
-    title: "Blog",
+    title: "Blog — Clinic Automation Insights",
     description: "Insights on clinic automation, AI front desks, and the future of healthcare operations.",
     images: [
       {

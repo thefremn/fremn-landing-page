@@ -5,10 +5,10 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 const navLinks = [
-  { label: "Features",      href: "#features" },
-  { label: "Try Demo",      href: "#how-it-works" },
-  { label: "Compare",       href: "#comparison" },
-  { label: "Calculate",       href: "#calculator" },
+  { label: "Features",      href: "/#features" },
+  { label: "Try Demo",      href: "/#how-it-works" },
+  { label: "Compare",       href: "/#comparison" },
+  { label: "Calculate",       href: "/#calculator" },
   { label: "Blog",          href: "/blog" },
 ];
 
@@ -37,7 +37,7 @@ export default function Navbar() {
     <>
       {/* ── NAVBAR ─────────────────────────────────────────────────── */}
       <nav
-        className={`sticky top-0 z-50 w-full transition-all duration-200 bg-white ${
+        className={`fixed top-0 left-0 z-50 w-full transition-all duration-200 bg-white ${
           scrolled ? "border-b border-black/[0.07] shadow-[0_1px_20px_rgba(0,0,0,0.06)]" : ""
         }`}
         role="navigation"
@@ -70,7 +70,7 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden md:inline-flex items-center gap-1.5 px-5 py-[9px] rounded-lg font-sans font-semibold text-[13px] text-white bg-gradient-to-r from-[#1B4FD8] to-[#4D9FFF] transition-all duration-150 hover:scale-[1.02] hover:shadow-[0_8px_24px_rgba(27,79,216,0.35)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4D9FFF] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
           >
             Book Now!
@@ -130,7 +130,7 @@ export default function Navbar() {
           ))}
           <div className="h-px w-full bg-black/[0.07] my-2" aria-hidden="true" />
           <a
-            href="#contact"
+            href="/#contact"
             className="w-full text-center py-3.5 rounded-xl font-sans font-semibold text-[15px] text-white bg-gradient-to-r from-[#1B4FD8] to-[#4D9FFF] hover:shadow-[0_8px_24px_rgba(27,79,216,0.4)] transition-shadow"
             onClick={() => setMenuOpen(false)}
           >

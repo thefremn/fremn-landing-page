@@ -238,7 +238,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema2 }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema3 }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema4 }} />
-      <AnnouncementBanner className="pt-16" />
+      <AnnouncementBanner />
       <Navbar />
       <main>
         <HeroSection />

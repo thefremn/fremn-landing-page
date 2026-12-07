@@ -39,6 +39,21 @@ async function getPost(slug: string): Promise<FullPost | null> {
   return data as FullPost;
 }
 
+// ── Static params ─────────────────────────────────────────────────────────────
+export async function generateStaticParams() {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
+  );
+
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("slug")
+    .eq("published", true);
+
+  return (data ?? []).map((post) => ({ slug: post.slug }));
+}
+
 // ── Dynamic metadata ──────────────────────────────────────────────────────────
 export async function generateMetadata({
   params,

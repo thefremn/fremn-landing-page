@@ -57,27 +57,28 @@ const STEPS: StepConfig[] = [
   {
     id: "city",
     label: "City",
-    title: "Where is it?",
-    description: "Optional",
+    title: "Where is it?*",
+    description: "Required so we can show your clinic's location in the demo.",
     before: "We are in ",
     after: "",
     placeholder: "your city",
     maxLength: 60,
-    required: false,
+    required: true,
+    validate: (v) => (v.city.trim() ? null : "Enter your clinic's city."),
   },
   {
     id: "phone",
     label: "Phone",
-    title: "Clinic phone",
-    description: "Shown for emergency handoffs.",
+    title: "Clinic phone number*",
+    description: "Required — shown for emergency handoffs and stored with your demo.",
     before: "Our number is ",
     after: "",
-    placeholder: "+91 ...",
+    placeholder: "+91...",
     maxLength: 20,
-    required: false,
+    required: true,
     validate: (v) => {
       const trimmed = v.phone.trim();
-      if (!trimmed) return null;
+      if (!trimmed) return "Enter your clinic phone number.";
       return PHONE_REGEX.test(trimmed)
         ? null
         : "That doesn't look like a phone number.";
@@ -135,24 +136,32 @@ export function DemoForm() {
     if (values.clinic.trim()) params.set("clinic", values.clinic.trim());
     if (values.city.trim()) params.set("city", values.city.trim());
     if (values.phone.trim()) params.set("phone", values.phone.trim());
+    // Clicking "Build my demo" confirms consent to store the demo data.
+    params.set("consent", "1");
 
     router.push(`/demo/view?${params.toString()}`);
   }, [values, router]);
 
   return (
-    <StepsForm
-      steps={steps}
-      onSubmit={handleSubmit}
-      submitLabels={{
-        idle: "Build my demo",
-        pending: "Building",
-        success: "Ready",
-      }}
-      done={
-        <p className="font-sans text-[#111827] leading-relaxed">
-          Opening your personalized demo…
-        </p>
-      }
-    />
+    <>
+      <p className="mb-6 text-[12px] text-[#6b7280] leading-relaxed">
+        By building the demo, you confirm that your clinic details (doctor name,
+        clinic name, city, and phone number) may be stored to prepare your demo.
+      </p>
+      <StepsForm
+        steps={steps}
+        onSubmit={handleSubmit}
+        submitLabels={{
+          idle: "Build my demo",
+          pending: "Building",
+          success: "Ready",
+        }}
+        done={
+          <p className="font-sans text-[#111827] leading-relaxed">
+            Opening your personalized demo…
+          </p>
+        }
+      />
+    </>
   );
 }

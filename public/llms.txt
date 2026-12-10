@@ -30,7 +30,6 @@ FREMN is an AI-powered front desk platform built for Outpatient Healthcare and o
 
 ## Pages
 - Home: https://fremn.com
-- Demo: https://fremn.com/demo
 - Blog: https://fremn.com/blog
 - About: https://fremn.com/about
 - Team: https://fremn.com/team

@@ -11,9 +11,12 @@ type DemoHeaderProps = {
 type Chip = { icon: LucideIcon; label: string };
 
 export function DemoHeader({ doctor, clinic, city, phone }: DemoHeaderProps) {
-  const chips: Chip[] = [{ icon: Stethoscope, label: doctor }];
-  if (city) chips.push({ icon: MapPin, label: city });
-  if (phone) chips.push({ icon: Phone, label: phone });
+  // City and phone are now required in the demo form, so always display them.
+  const chips: Chip[] = [
+    { icon: Stethoscope, label: doctor },
+    { icon: MapPin, label: city },
+    { icon: Phone, label: phone },
+  ];
 
   return (
     <header className="relative overflow-hidden rounded-xl border border-[#e5e7eb] bg-gradient-to-br from-[#eff6ff] via-white to-white p-4 md:p-6">

@@ -7,6 +7,7 @@ import { DemoHeader } from "@/components/demo/view/DemoHeader";
 import { DemoShareBar } from "./demo-share-bar";
 import { parseDemoParams } from "@/lib/demo-params";
 import { SITE_URL } from "@/lib/site";
+import { createClient } from "@/lib/server";
 
 export async function generateMetadata({
   searchParams,
@@ -16,6 +17,7 @@ export async function generateMetadata({
     clinic?: string;
     city?: string;
     phone?: string;
+    consent?: string;
   }>;
 }): Promise<Metadata> {
   const params = await searchParams;
@@ -66,6 +68,7 @@ export default async function DemoViewPage({
     clinic?: string;
     city?: string;
     phone?: string;
+    consent?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -75,6 +78,27 @@ export default async function DemoViewPage({
     city?: string | string[] | undefined;
     phone?: string | string[] | undefined;
   });
+
+  const consent = params.consent === "1";
+
+  // Capture the demo lead to the Supabase backend.
+  // This runs server-side after the demo form is completed, so the user
+  // experiences no network delay and no toast notification. Errors are
+  // swallowed so a capture failure never blocks the demo from loading.
+  try {
+    const supabase = await createClient();
+    await supabase.from("demo_leads").insert([
+      {
+        doctor_name: doctor,
+        clinic_name: clinic,
+        location_city: city,
+        phone: phone,
+        consent,
+      },
+    ]);
+  } catch {
+    // Silently ignore — never block the demo from loading.
+  }
 
   const shareUrl = `/demo/view?${query}`;
 

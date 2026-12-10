@@ -21,6 +21,8 @@ const BORDER = "#e5e7eb";
 
 let brandFontBuffer: Buffer | undefined;
 let brandFontResolved = false;
+let brandLogoBuffer: Buffer | undefined;
+let brandLogoResolved = false;
 
 /** Cache the brand font read at module scope. Missing file -> default font, log nothing. */
 async function loadBrandFont(): Promise<Buffer | undefined> {
@@ -35,7 +37,19 @@ async function loadBrandFont(): Promise<Buffer | undefined> {
   return brandFontBuffer;
 }
 
+async function loadBrandLogo(): Promise<Buffer | undefined> {
+  if (brandLogoResolved) return brandLogoBuffer;
+  brandLogoResolved = true;
+  try {
+    brandLogoBuffer = await readFile(join(process.cwd(), "public", "logo.png"));
+  } catch {
+    brandLogoBuffer = undefined;
+  }
+  return brandLogoBuffer;
+}
+
 const brandFontPromise = loadBrandFont();
+const brandLogoPromise = loadBrandLogo();
 
 function fontOptions(buffer: Buffer | undefined): { data: Buffer; name: string; weight: 700; style: "normal" }[] | undefined {
   if (!buffer) return undefined;
@@ -71,6 +85,11 @@ export async function GET(request: NextRequest): Promise<Response> {
   });
 
   const brandFontBuffer = await brandFontPromise;
+  const brandLogoBuffer = await brandLogoPromise;
+
+  const logoDataUrl = brandLogoBuffer
+    ? `data:image/png;base64,${brandLogoBuffer.toString("base64")}`
+    : undefined;
 
   const element = (
     <div
@@ -96,14 +115,26 @@ export async function GET(request: NextRequest): Promise<Response> {
           gap: 16,
         }}
       >
-        <div
-          style={{
-            width: 44,
-            height: 44,
-            backgroundColor: BRAND_BLUE,
-            borderRadius: 12,
-          }}
-        />
+        {logoDataUrl ? (
+          <img
+            src={logoDataUrl}
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 12,
+              objectFit: "contain",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              backgroundColor: BRAND_BLUE,
+              borderRadius: 12,
+            }}
+          />
+        )}
         <div
           style={{
             fontSize: 34,

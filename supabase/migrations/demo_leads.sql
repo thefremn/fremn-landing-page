@@ -24,7 +24,7 @@ create policy "Public can insert demo leads"
   to anon
   with check (true);
 
--- Allow public to read their own demo leads (optional, for transparency)
+-- Allow public to read demo leads (optional, for transparency)
 create policy "Public can read demo leads"
   on public.demo_leads
   for select

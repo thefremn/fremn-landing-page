@@ -27,7 +27,7 @@ export function DemoHeader({ doctor, clinic, city, phone }: DemoHeaderProps) {
       />
 
       <div className="relative">
-        <h1 className="font-sans text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-[#111827] md:text-3xl">
+        <h1 className="font-sans text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-[#111827] break-words md:text-3xl">
           See how FREMN answers every patient for{" "}
           <span className="text-[#2563eb]">{clinic}</span>.
         </h1>
@@ -41,9 +41,9 @@ export function DemoHeader({ doctor, clinic, city, phone }: DemoHeaderProps) {
           {chips.map(({ icon: Icon, label }) => (
             <li
               key={label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827]"
+              className="inline-flex max-w-full min-w-0 items-center gap-1.5 break-all rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827]"
             >
-              <Icon size={12} className="text-[#2563eb]" aria-hidden="true" />
+              <Icon size={12} className="shrink-0 text-[#2563eb]" aria-hidden="true" />
               {label}
             </li>
           ))}

@@ -55,8 +55,8 @@ export function DemoPanels({
       {/* Top row: Phone on left, scenario buttons on right */}
       <div className="flex flex-col lg:flex-row gap-6 min-w-0">
         {/* Phone card — full height */}
-        <Card className="flex-1 flex flex-col min-w-[320px] shadow-lg">
-          <CardContent className="p-0 flex-1 min-h-[600px]">
+        <Card className="flex-1 flex flex-col min-w-0 overflow-hidden shadow-lg">
+          <CardContent className="p-0 flex-1 flex items-center justify-center py-4 sm:py-6 lg:min-h-[600px]">
             <ChatPhone
               script={script}
               clinicName={clinic}
@@ -70,7 +70,7 @@ export function DemoPanels({
         {/* Scenario buttons — right side of the phone */}
         <div
           className={cn(
-            "flex flex-col gap-2 w-full lg:w-auto flex-shrink-0 min-w-[200px]",
+            "flex flex-col gap-2 w-full min-w-0 lg:w-auto flex-shrink-0 lg:min-w-[200px]",
           )}
         >
           <div className="overflow-hidden border-b border-[#e5e7eb] pb-1 mb-3">
@@ -78,7 +78,7 @@ export function DemoPanels({
               Conversation type
             </p>
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-col lg:gap-1">
             {demoChatScripts.map((s) => {
               const pressed = activeScenario === s.id;
               return (
@@ -87,7 +87,7 @@ export function DemoPanels({
                   onClick={() => setActiveScenario(s.id)}
                   variant={pressed ? "default" : "outline"}
                   aria-pressed={pressed}
-                  className="text-sm font-medium text-left justify-start"
+                  className="h-auto min-h-11 whitespace-normal text-sm font-medium text-left justify-start touch-manipulation lg:min-h-9"
                 >
                   {s.label}
                 </Button>

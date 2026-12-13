@@ -102,7 +102,7 @@ export function DemoClosingCta({
   return (
     <section
       aria-labelledby="demo-cta-title"
-      className="relative overflow-hidden rounded-2xl bg-[#111827] p-6 md:p-10 text-white shadow-sm"
+      className="relative overflow-hidden rounded-2xl bg-[#111827] p-5 sm:p-6 md:p-10 text-white shadow-sm"
     >
       {/* decorative glow */}
       <div
@@ -114,7 +114,7 @@ export function DemoClosingCta({
         <div>
           <h2
             id="demo-cta-title"
-            className="mt-4 font-sans text-2xl md:text-3xl font-bold leading-tight tracking-[-0.02em]"
+            className="mt-0 md:mt-4 font-sans text-2xl md:text-3xl font-bold leading-tight tracking-[-0.02em]"
           >
             Ready to see it in your clinic?
           </h2>
@@ -125,7 +125,7 @@ export function DemoClosingCta({
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+        <div className="flex flex-col gap-3 sm:flex-row sm:[&>*]:flex-1 md:flex-col">
           <Button
             asChild
             size="lg"
@@ -164,7 +164,7 @@ export function DemoClosingCta({
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm hover:bg-white/10"
+                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 min-h-11 px-3 py-2.5 text-sm hover:bg-white/10 touch-manipulation"
               >
                 <Share2 size={16} aria-hidden="true" />
                 More options
@@ -177,7 +177,7 @@ export function DemoClosingCta({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm hover:bg-white/10"
+                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 min-h-11 px-3 py-2.5 text-sm hover:bg-white/10 touch-manipulation"
               >
                 <Icon size={16} aria-hidden="true" />
                 {label}
@@ -187,7 +187,7 @@ export function DemoClosingCta({
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm hover:bg-white/10"
+              className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 min-h-11 px-3 py-2.5 text-sm hover:bg-white/10 touch-manipulation"
             >
               {copied ? (
                 <Check size={16} className="text-[#4ade80]" aria-hidden="true" />

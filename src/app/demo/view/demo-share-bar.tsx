@@ -33,11 +33,11 @@ export function DemoShareBar() {
   }, []);
 
   return (
-    <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
+    <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6 sm:mb-10">
       <Button
         variant="outline"
         onClick={handleShare}
-        className="text-lg py-3.5 px-8"
+        className="h-12 w-full sm:w-auto text-base sm:text-lg px-8 touch-manipulation"
       >
         <Share2 size={18} className="mr-2" aria-hidden="true" />
         Share demo
@@ -45,7 +45,7 @@ export function DemoShareBar() {
       <Button
         variant="outline"
         onClick={handleCopy}
-        className="text-lg py-3.5 px-8"
+        className="h-12 w-full sm:w-auto text-base sm:text-lg px-8 touch-manipulation"
       >
         {copied ? (
           <>

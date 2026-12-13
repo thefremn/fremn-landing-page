@@ -8,6 +8,13 @@ type FillBlankProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   maxLength?: number;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+  type?: "text" | "tel";
+  autoComplete?: string;
+  autoCapitalize?: string;
+  enterKeyHint?: React.HTMLAttributes<HTMLInputElement>["enterKeyHint"];
+  /** Transform raw input before it reaches onChange (e.g. strip non-digits). */
+  sanitize?: (value: string) => string;
   error?: boolean;
   autoFocusField?: boolean;
   className?: string;
@@ -19,6 +26,12 @@ export function FillBlank({
   onChange,
   placeholder,
   maxLength,
+  inputMode,
+  type = "text",
+  autoComplete,
+  autoCapitalize,
+  enterKeyHint,
+  sanitize,
   error,
   autoFocusField,
   className,
@@ -28,14 +41,15 @@ export function FillBlank({
 
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      onChange(e.target.value);
+      const raw = e.target.value;
+      onChange(sanitize ? sanitize(raw) : raw);
     },
-    [onChange],
+    [onChange, sanitize],
   );
 
   return (
     <span
-      className={cn("inline-block", className)}
+      className={cn("inline-block max-w-full align-bottom", className)}
       style={{ width: `${widthCh}ch` }}
     >
       <label className="sr-only" htmlFor={`blank-${inputId}`}>
@@ -43,7 +57,13 @@ export function FillBlank({
       </label>
       <input
         id={`blank-${inputId}`}
-        type="text"
+        type={type}
+        inputMode={inputMode}
+        autoComplete={autoComplete}
+        autoCapitalize={autoCapitalize}
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint={enterKeyHint}
         value={value}
         onChange={handleChange}
         placeholder={placeholder}
@@ -53,7 +73,7 @@ export function FillBlank({
         aria-label={label}
         aria-invalid={error ? "true" : "false"}
         className={cn(
-          "inline-block bg-transparent border-b-2 border-transparent px-0 py-0.5 text-[#111827] font-sans text-[22px] leading-[2.4] transition-all duration-150 focus-visible:outline-none focus-visible:border-[#2563eb] focus-visible:border-b-2 focus-visible:ring-0 focus-visible:border-[2px]",
+          "block w-full min-w-0 bg-transparent border-b-2 border-transparent px-0 py-0.5 text-[#111827] font-sans text-[22px] leading-[2.4] transition-all duration-150 focus-visible:outline-none focus-visible:border-[#2563eb] focus-visible:border-b-2 focus-visible:ring-0 focus-visible:border-[2px]",
           error ? "border-red-600" : "border-[#e5e7eb]",
           className,
         )}

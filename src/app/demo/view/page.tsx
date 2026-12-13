@@ -103,8 +103,8 @@ export default async function DemoViewPage({
   const shareUrl = `/demo/view?${query}`;
 
   return (
-    <section className="bg-white py-12 lg:py-16">
-      <div className="mx-auto max-w-6xl px-4 lg:px-6 pt-16">
+    <section className="bg-white pt-20 pb-10 sm:py-12 lg:py-16">
+      <div className="mx-auto max-w-6xl px-4 lg:px-6 pt-0 sm:pt-16">
         <Navbar />
         <DemoHeader doctor={doctor} clinic={clinic} city={city} phone={phone} />
 
@@ -112,7 +112,7 @@ export default async function DemoViewPage({
           <DemoShareBar />
         </div>
 
-        <div className="mt-8">
+        <div className="mt-2 sm:mt-8">
           <DemoPanels doctor={doctor} clinic={clinic} city={city} phone={phone} />
         </div>
 

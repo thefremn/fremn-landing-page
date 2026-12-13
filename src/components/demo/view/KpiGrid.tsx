@@ -5,10 +5,7 @@ import { CardContent } from "@/components/ui/card";
 import { CardDescription } from "@/components/ui/card";
 import { CardHeader } from "@/components/ui/card";
 import { CardTitle } from "@/components/ui/card";
-import { Tooltip } from "@/components/ui/tooltip";
-import { TooltipContent } from "@/components/ui/tooltip";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { TooltipTrigger } from "@/components/ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Badge } from "@/components/ui/badge";
 import { Info } from "lucide-react";
 import type { DemoSnapshot } from "@/lib/demo-fake-data";
@@ -83,8 +80,7 @@ const KPI = [
 
 export function KpiGrid({ snapshot }: KpiGridProps) {
   return (
-    <TooltipProvider>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {KPI.map((item) => {
           const value = item.value(snapshot);
           return (
@@ -106,33 +102,34 @@ export function KpiGrid({ snapshot }: KpiGridProps) {
                 )}
               </CardHeader>
               <CardContent className="pt-1">
-                <div className="flex items-baseline gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   {item.key === "revenueMade" && (
                     <span className={item.text}>₹</span>
                   )}
                   <span className={cn("text-2xl font-bold text-[#111827]", item.text)}>
                     {value}{item.suffix}
                   </span>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
+                  {/* Popover (not tooltip) so it opens on tap as well as click. */}
+                  <Popover>
+                    <PopoverTrigger asChild>
                       <button
+                        type="button"
                         aria-label={`What does ${item.title.toLowerCase()} mean?`}
-                        className="ml-1 p-1 text-[#6b7280] hover:text-[#2563eb] focus-visible:ring-2 focus-visible:ring-[#2563eb]/50 rounded-full transition-colors"
+                        className="ml-auto -my-2 -mr-2 inline-flex size-10 items-center justify-center touch-manipulation text-[#6b7280] hover:text-[#2563eb] focus-visible:ring-2 focus-visible:ring-[#2563eb]/50 rounded-full transition-colors"
                       >
                         <Info size={14} aria-hidden="true" />
                       </button>
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
+                    </PopoverTrigger>
+                    <PopoverContent side="top" className="w-64 max-w-[calc(100vw-2rem)] text-xs leading-relaxed">
                       {item.describe}
-                    </TooltipContent>
-                  </Tooltip>
+                    </PopoverContent>
+                  </Popover>
                 </div>
               </CardContent>
             </Card>
           );
         })}
-      </div>
-    </TooltipProvider>
+    </div>
   );
 }
 

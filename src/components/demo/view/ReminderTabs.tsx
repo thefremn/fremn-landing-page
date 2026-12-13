@@ -39,12 +39,12 @@ export function ReminderTabs({
         onValueChange={onReminderTimingChange}
         className="w-full"
       >
-        <TabsList>
+        <TabsList className="w-full sm:w-auto">
           {OPTIONS.map((opt) => (
             <TabsTrigger
               key={opt.value}
               value={opt.value}
-              className="text-sm font-medium whitespace-nowrap"
+              className="flex-1 sm:flex-none px-2 sm:px-3 text-xs sm:text-sm font-medium whitespace-nowrap touch-manipulation"
             >
               {opt.label}
             </TabsTrigger>

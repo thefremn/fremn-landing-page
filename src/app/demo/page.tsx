@@ -37,11 +37,11 @@ export const metadata: Metadata = {
 
 export default function DemoPage() {
   return (
-    <section className="bg-white py-16 lg:py-24">
+    <section className="bg-white pt-20 pb-12 sm:py-16 lg:py-24">
       <Navbar />
-      <div className="max-w-[720px] mx-auto px-4 lg:px-6 pt-16">
-        <div className="text-center mb-10">
-          <h1 className="font-sans font-bold text-3xl md:text-4xl text-[#111827] leading-[1.15] tracking-[-0.02em] mb-4">
+      <div className="max-w-[720px] mx-auto px-4 lg:px-6 pt-4 sm:pt-16">
+        <div className="text-center mb-6 sm:mb-10">
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl md:text-4xl break-words text-[#111827] leading-[1.15] tracking-[-0.02em] mb-4">
             Build your personalized clinic demo — FREMN AI receptionist
           </h1>
           <p className="font-sans text-sm md:text-base text-[#6b7280] leading-relaxed">

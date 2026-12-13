@@ -16,7 +16,6 @@ type ParsedDemoParams = {
 const MAX_DOCTOR = 60;
 const MAX_CLINIC = 80;
 const MAX_CITY = 60;
-const MAX_PHONE = 20;
 
 const DOCTOR_FALLBACK = "Dr. Your Name";
 const CLINIC_FALLBACK = "Your Clinic";
@@ -43,6 +42,19 @@ function withDrPrefix(name: string): string {
   return stripped ? `Dr. ${stripped}` : DOCTOR_FALLBACK;
 }
 
+/**
+ * Normalize an Indian mobile number to "+91 XXXXX XXXXX".
+ * Accepts an optional +91 / 91 / 0 prefix; anything that isn't exactly
+ * 10 digits starting with 6-9 is rejected (returns "").
+ */
+export function normalizeIndianMobile(value: string): string {
+  let digits = value.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  if (!/^[6-9]\d{9}$/.test(digits)) return "";
+  return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+}
+
 export function parseDemoParams(raw: RawDemoParams): ParsedDemoParams {
   const doctor = withDrPrefix(
     clean(firstElement(raw.doctor)).slice(0, MAX_DOCTOR) || DOCTOR_FALLBACK,
@@ -50,7 +62,7 @@ export function parseDemoParams(raw: RawDemoParams): ParsedDemoParams {
   const clinic =
     clean(firstElement(raw.clinic)).slice(0, MAX_CLINIC) || CLINIC_FALLBACK;
   const city = clean(firstElement(raw.city)).slice(0, MAX_CITY);
-  const phone = clean(firstElement(raw.phone)).slice(0, MAX_PHONE);
+  const phone = normalizeIndianMobile(firstElement(raw.phone));
 
   const params = new URLSearchParams();
   params.set("doctor", doctor);

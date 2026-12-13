@@ -15,7 +15,7 @@ type AppointmentsCardProps = {
 };
 
 function statusBadge(status: AppointmentEntry["status"]) {
-  const base = "text-[10px] border border-[1px] rounded-md px-2 py-0.5";
+  const base = "shrink-0 whitespace-nowrap text-[10px] border border-[1px] rounded-md px-2 py-0.5";
   switch (status) {
     case "Confirmed":
       return (
@@ -70,10 +70,10 @@ export function AppointmentsCard({ appointments, className }: AppointmentsCardPr
               key={i}
               className="p-3 text-sm transition-colors duration-150 hover:bg-[#eff6ff]/50 hover:border-[#2563eb]/20 cursor-pointer border rounded-lg"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex flex-col gap-0.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-col gap-0.5">
                   <span className="font-medium text-[#111827]">{ap.time}</span>
-                  <span className="text-xs text-[#6b7280]">{ap.name}</span>
+                  <span className="truncate text-xs text-[#6b7280]">{ap.name}</span>
                 </div>
                 {statusBadge(ap.status)}
               </div>
